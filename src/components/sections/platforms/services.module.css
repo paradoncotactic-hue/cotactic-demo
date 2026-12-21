@@ -1,0 +1,72 @@
+.panel {
+  container-type: inline-size;
+  background-image:
+    radial-gradient(ellipse at 85% 22%, color-mix(in srgb, var(--color-gold) 32%, transparent), transparent 65%),
+    radial-gradient(ellipse at 10% 95%, color-mix(in srgb, var(--color-navy-2) 22%, transparent), transparent 70%);
+}
+
+.strip {
+  left: -24cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    animation: drift 36s linear infinite;
+  }
+
+  .panel:hover .strip {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+/* Gradient heading sweep: heading-coloured text with a narrow multi-stop colour band that runs left → right.
+   Gradient is 300% wide; the band sits in the middle third (33.33%–66.67%), so moving background-position
+   from 100% to 0% carries it across the text. Band uses CI colours (mist → gold → white). */
+.sweep {
+  --heading: #fff;
+  --sweep-mist: var(--color-mist);
+  --sweep-gold-light: color-mix(in srgb, var(--color-gold) 55%, #fff);
+  --sweep-gold: var(--color-gold);
+  display: inline-block;
+  margin-block: -0.2em; /* room for Thai tone marks inside the clipped box */
+  padding-block: 0.2em;
+  background-image: linear-gradient(
+    90deg,
+    var(--heading) 0% 33.33%,
+    var(--sweep-mist) 40%,
+    var(--sweep-gold-light) 45%,
+    var(--sweep-gold) 50%,
+    var(--sweep-gold-light) 55%,
+    var(--sweep-gold) 60%,
+    var(--heading) 66.67% 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: #0000;
+  animation: sweep-lead 4.5s linear infinite;
+}
+.sweepRest {
+  display: block;
+  width: fit-content;
+  animation-name: sweep-rest;
+}
+/* One shared 4.5s cycle, lines run in sequence: line 1 crosses during 0–38%, line 2 picks up at 38–76%,
+   then a short rest. Band (gradient centre) is over the text only between background-position 100% and 0%: the whole band incl. its fades (33.33–66.67%) is off the text at both ends, so a waiting line stays pure white. */
+@keyframes sweep-lead {
+  0% { background-position: 100% 0; }
+  38%, 100% { background-position: 0% 0; }
+}
+@keyframes sweep-rest {
+  0%, 38% { background-position: 100% 0; }
+  76%, 100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep { animation: none; }
+}
